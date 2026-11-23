@@ -116,6 +116,29 @@ class CsvTest {
     }
 
     @Test
+    fun parseTrailingEmptyFields() {
+
+        val givenCsvString =
+            """
+                NAME,CODE,DESCRIPTION
+                BURGUNDY PINK,4PK.GD-S7,Pink burgundy
+                HILLS PINK,BVH.5-NAR.S8,
+                HILLS PINK,,
+            """.trimIndent()
+
+        val csv = CsvWithHeader.fromCsvText(givenCsvString) as CsvWithHeader
+        val header = csv.allRows[0]
+
+        println(csv.toCsvText())
+
+        val columnCount = header.size
+        assertEquals(3, columnCount)
+        csv.allRows.forEach {
+            assertEquals(3, it.size)
+        }
+    }
+
+    @Test
     fun parseSingleLineQuotedAtStartCsv() {
 
         val givenCsvString =
